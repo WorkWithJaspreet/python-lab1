@@ -1,12 +1,10 @@
 
 from expenses import calculate_total
 
-# Dictionary to store student bills
 bills = {}
 
 
 
-# Function to generate student bill
 def generate_bill(roll_no):
 
     print("\n------ STUDENT BILLING ------")
@@ -15,7 +13,6 @@ def generate_bill(roll_no):
 
     print("Total Expenses: Rs.", format(expense_amount, ".2f"))
 
-    # Taking extra charges
     while True:
         try:
             extra_charges = float(input("Enter extra charges: "))
@@ -30,7 +27,6 @@ def generate_bill(roll_no):
 
     total_amount = expense_amount + extra_charges
 
-    # Taking discount
     while True:
         try:
             discount = float(input("Enter discount amount: "))
@@ -68,7 +64,6 @@ def generate_bill(roll_no):
 
 
 
-# Function to view student bill
 def view_bill(roll_no):
 
     if roll_no not in bills:

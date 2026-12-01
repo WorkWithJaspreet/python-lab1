@@ -7,11 +7,9 @@ from billing import generate_bill
 from reports import student_report, attendance_summary
 
 
-# Dictionary to store student details
 students = {}
 
 
-# Function to register a student
 def register_student():
 
     print("\n------ STUDENT REGISTRATION ------")
@@ -31,7 +29,6 @@ def register_student():
     print("Student registered successfully!")
 
 
-# Function to check student registration
 def check_student():
 
     roll_no = sval("Enter student roll number: ")
@@ -45,7 +42,6 @@ def check_student():
     return roll_no
 
 
-# Main menu function
 def main():
 
     while True:
@@ -137,6 +133,4 @@ def main():
             break
 
 
-# Start the program
-if __name__ == "__main__":
-    main()
+main()

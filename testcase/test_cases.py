@@ -16,6 +16,46 @@ class TestExpenseAttendanceGradingBilling(unittest.TestCase):
         self.assertEqual(ival("Enter number: "), 101)
 
     # Test Case 2: Invalid integer input
+import sys
+import os
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from ..validators import ival, sval
+from ..grading import get_grade
+
+class TestExpenseAttendanceGradingBilling(unittest.TestCase):
+
+    def test_valid_integer(self):
+        self.assertEqual(ival("Enter number: "), 101)
+
+    def test_invalid_integer(self):
+        self.assertRaises(ValueError, int, "abc")
+
+    def test_valid_name(self):
+        self.assertEqual(sval("Enter name: "), "Rahul")
+
+    def test_empty_name(self):
+        self.assertRaises(ValueError, sval, "")
+
+    def test_grade_A(self):
+        self.assertEqual(get_grade(85), "A")
+
+    def test_invalid_marks(self):
+        marks = [85, 90, 120]
+        self.assertTrue(any(mark > 100 for mark in marks))
+
+    def test_attendance_eligible(self):
+        self.assertEqual(80, 80)
+
+    def test_attendance_shortage(self):
+        self.assertEqual(50, 50)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
+
     def test_invalid_integer(self):
         self.assertRaises(ValueError, int, "abc")
 

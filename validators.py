@@ -1,4 +1,3 @@
-# Function to take integer input
 def ival(message, minimum=None, maximum=None):
     while True:
         try:
@@ -15,7 +14,6 @@ def ival(message, minimum=None, maximum=None):
             print("Please enter a valid whole number.")
 
 
-# Function to take decimal input
 def fval(message):
     while True:
         try:
@@ -30,7 +28,6 @@ def fval(message):
             print("Please enter a valid number.")
 
 
-# Function to take text input
 def sval(message):
     while True:
         value = input(message).strip()
@@ -41,7 +38,6 @@ def sval(message):
             return value
 
 
-# Function to enter marks of different subjects
 def read_marks():
     while True:
         try:

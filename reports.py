@@ -5,13 +5,11 @@ from expenses import calculate_total
 from billing import bills
 
 
-# Function to display one student's complete report
 def student_report(roll_no):
 
     print("\n========== STUDENT REPORT ==========")
     print("Roll Number:", roll_no)
 
-    # Attendance details
     if roll_no in attendance:
         percentage = calculate_attendance(roll_no)
         print("Attendance:", format(percentage, ".2f"), "%")
@@ -25,17 +23,14 @@ def student_report(roll_no):
     else:
         print("Attendance: Not Available")
 
-    # Marks details
     if roll_no in grades:
         print("Average Marks:", format(calculate_average(roll_no), ".2f"))
         print("Grade:", get_grade(roll_no))
     else:
         print("Marks: Not Available")
 
-    # Expense details
     print("Total Expenses: Rs.", format(calculate_total(roll_no), ".2f"))
 
-    # Billing details
     if roll_no in bills:
         print("Final Bill: Rs.", format(bills[roll_no]["final_amount"], ".2f"))
     else:
@@ -44,7 +39,6 @@ def student_report(roll_no):
     print("====================================")
 
 
-# Function to count attendance status
 def attendance_summary():
 
     eligible = 0

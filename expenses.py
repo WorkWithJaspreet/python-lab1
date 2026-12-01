@@ -1,13 +1,11 @@
 
 from validators import sval, fval
 
-# Dictionary to store student expenses
 expenses = {}
 
 
 
 
-# Function to add an expense
 def add_expense(roll_no):
 
     name = sval("Enter expense name: ")
@@ -38,7 +36,6 @@ def add_expense(roll_no):
 
 
 
-# Function to display expenses
 def view_expenses(roll_no):
 
     if roll_no not in expenses or len(expenses[roll_no]) == 0:
@@ -59,7 +56,6 @@ def view_expenses(roll_no):
     print("Total Expense: Rs.", format(total, ".2f"))
 
 
-# Function to calculate total expenses
 def calculate_total(roll_no):
 
     total = 0

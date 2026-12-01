@@ -1,11 +1,9 @@
 
-# Dictionary to store student marks
 grades = {}
 
 
 
 
-# Function to add student marks
 def add_marks(roll_no):
 
     while True:
@@ -39,7 +37,6 @@ def add_marks(roll_no):
 
 
 
-# Function to calculate total marks
 def calculate_total(roll_no):
 
     if roll_no not in grades:
@@ -53,7 +50,6 @@ def calculate_total(roll_no):
     return total
 
 
-# Function to calculate average marks
 def calculate_average(roll_no):
 
     if roll_no not in grades:
@@ -65,7 +61,6 @@ def calculate_average(roll_no):
     return total / count
 
 
-# Function to assign grade
 def get_grade(roll_no):
 
     if roll_no not in grades:
@@ -87,7 +82,6 @@ def get_grade(roll_no):
         return "Fail"
 
 
-# Function to display student result
 def view_result(roll_no):
 
     if roll_no not in grades:

@@ -1,10 +1,7 @@
-# Dictionary to store attendance records
 attendance = {}
 
 
-# Function to add student attendance
 
-# Function to add student attendance
 def add_attendance(roll_no):
 
     while True:
@@ -44,7 +41,6 @@ def add_attendance(roll_no):
 
 
 
-# Function to calculate attendance percentage
 def calculate_attendance(roll_no):
     if roll_no not in attendance:
         return 0
@@ -57,7 +53,6 @@ def calculate_attendance(roll_no):
     return percentage
 
 
-# Function to check attendance eligibility
 def check_attendance(roll_no):
     percentage = calculate_attendance(roll_no)
 
