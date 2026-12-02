@@ -1,3 +1,5 @@
+import csv
+import os
 from validators import integer_validator, string_validator
 from expenses import add_expense, view_expenses
 from attendance import add_attendance, check_attendance
@@ -5,9 +7,31 @@ from grading import add_marks, view_result
 from billing import generate_bill
 from reports import student_report, attendance_summary
 
+DATA_DIR = "data"
+STUDENTS_CSV = os.path.join(DATA_DIR, "students.csv")
 students = {}
 
+def load_students():
+    students.clear()
+    if not os.path.exists(STUDENTS_CSV):
+        return students
+    with open(STUDENTS_CSV, "r", newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            roll_no = row["roll_no"].strip()
+            students[roll_no] = {"name": row["name"].strip()}
+    return students
+
+def save_students():
+    os.makedirs(DATA_DIR, exist_ok=True)
+    with open(STUDENTS_CSV, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=["roll_no", "name"])
+        writer.writeheader()
+        for roll_no, info in students.items():
+            writer.writerow({"roll_no": roll_no, "name": info["name"]})
+
 def register_student():
+    load_students()
     print("\n--- New Student ---")
     roll_no = string_validator("Roll number: ")
     if roll_no in students:
@@ -15,9 +39,11 @@ def register_student():
         return
     name = string_validator("Student name: ")
     students[roll_no] = {"name": name}
-    print("Added student to records.")
+    save_students()
+    print("Added student and saved to CSV.")
 
 def check_student():
+    load_students()
     roll_no = string_validator("Roll number: ")
     if roll_no not in students:
         print("No record found for that roll number. Register the student first.")
@@ -26,6 +52,7 @@ def check_student():
     return roll_no
 
 def main():
+    load_students()
     while True:
         print("\n*** Student Records Menu ***")
         print("1. Register a student")
@@ -81,4 +108,5 @@ def main():
             print("\nExiting... bye!")
             break
 
-main()
+if __name__ == "__main__":
+    main()
