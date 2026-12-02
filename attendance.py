@@ -1,72 +1,49 @@
 attendance = {}
 
-
-
 def add_attendance(roll_no):
-
     while True:
         try:
-            total_classes = int(input("Enter total classes held: "))
-
+            total_classes = int(input("Total classes held: "))
             if total_classes <= 0:
-                print("Total classes must be greater than zero.")
+                print("Has to be above zero.")
             else:
                 break
-
         except ValueError:
-            print("Please enter a valid whole number.")
-
+            print("Need a whole number here.")
     while True:
         try:
-            attended = int(input("Enter classes attended: "))
-
+            attended = int(input("Classes attended: "))
             if attended < 0:
-                print("Attendance cannot be negative.")
-
+                print("Can't be negative.")
             elif attended > total_classes:
-                print("Attended classes cannot be more than total classes.")
-
+                print("Can't attend more classes than held.")
             else:
                 break
-
         except ValueError:
-            print("Please enter a valid whole number.")
-
+            print("Need a whole number here.")
     attendance[roll_no] = {
         "total_classes": total_classes,
         "attended": attended
     }
-
-    print("Attendance added successfully!")
-
-
+    print("Saved attendance.")
 
 def calculate_attendance(roll_no):
     if roll_no not in attendance:
         return 0
-
     total = attendance[roll_no]["total_classes"]
     attended = attendance[roll_no]["attended"]
-
     percentage = (attended / total) * 100
-
     return percentage
-
 
 def check_attendance(roll_no):
     percentage = calculate_attendance(roll_no)
-
-    print("\n------ ATTENDANCE REPORT ------")
-    print("Roll Number:", roll_no)
+    print("\n--- Attendance Check ---")
+    print("Roll no:", roll_no)
     print("Attendance:", format(percentage, ".2f"), "%")
-
     if percentage >= 75:
         print("Status: Eligible")
-
     elif percentage >= 65:
         print("Status: Warning")
-
     else:
-        print("Status: Shortage")
-
+        print("Status: Low")
     return percentage

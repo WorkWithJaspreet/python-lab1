@@ -6,14 +6,14 @@ import unittest
 # Add the main project folder to Python path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from ..validators import ival, sval
+from ..validators import integer_validator, string_validator
 from ..grading import get_grade
 
 class TestExpenseAttendanceGradingBilling(unittest.TestCase):
 
     # Test Case 1: Valid integer input
     def test_valid_integer(self):
-        self.assertEqual(ival("Enter number: "), 101)
+        self.assertEqual(integer_validator("Enter number: "), 101)
 
     # Test Case 2: Invalid integer input
 import sys
@@ -22,22 +22,19 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from ..validators import ival, sval
-from ..grading import get_grade
-
 class TestExpenseAttendanceGradingBilling(unittest.TestCase):
 
     def test_valid_integer(self):
-        self.assertEqual(ival("Enter number: "), 101)
+        self.assertEqual(integer_validator("Enter number: "), 101)
 
     def test_invalid_integer(self):
         self.assertRaises(ValueError, int, "abc")
 
     def test_valid_name(self):
-        self.assertEqual(sval("Enter name: "), "Rahul")
+        self.assertEqual(string_validator("Enter name: "), "Rahul")
 
     def test_empty_name(self):
-        self.assertRaises(ValueError, sval, "")
+        self.assertRaises(ValueError, string_validator, "")
 
     def test_grade_A(self):
         self.assertEqual(get_grade(85), "A")
@@ -61,11 +58,11 @@ if __name__ == "__main__":
 
     # Test Case 3: Valid student name
     def test_valid_name(self):
-        self.assertEqual(sval("Enter name: "), "Rahul")
+        self.assertEqual(string_validator("Enter name: "), "Rahul")
 
     # Test Case 4: Empty student name
     def test_empty_name(self):
-        self.assertRaises(ValueError, sval, "")
+        self.assertRaises(ValueError, string_validator, "")
 
     # Test Case 5: Valid grading result
     def test_grade_A(self):

@@ -1,67 +1,58 @@
-
 from attendance import attendance, calculate_attendance
 from grading import grades, calculate_average, get_grade
 from expenses import calculate_total
 from billing import bills
 
-
 def student_report(roll_no):
-
-    print("\n========== STUDENT REPORT ==========")
-    print("Roll Number:", roll_no)
+    print("\n--- Student Overview ---")
+    print("Roll no:", roll_no)
 
     if roll_no in attendance:
         percentage = calculate_attendance(roll_no)
         print("Attendance:", format(percentage, ".2f"), "%")
 
         if percentage >= 75:
-            print("Attendance Status: Eligible")
+            print("Status: Eligible")
         elif percentage >= 65:
-            print("Attendance Status: Warning")
+            print("Status: Warning")
         else:
-            print("Attendance Status: Shortage")
+            print("Status: Low attendance")
     else:
-        print("Attendance: Not Available")
+        print("Attendance: No record yet")
 
     if roll_no in grades:
-        print("Average Marks:", format(calculate_average(roll_no), ".2f"))
+        print("Avg marks:", format(calculate_average(roll_no), ".2f"))
         print("Grade:", get_grade(roll_no))
     else:
-        print("Marks: Not Available")
+        print("Marks: No record yet")
 
-    print("Total Expenses: Rs.", format(calculate_total(roll_no), ".2f"))
+    print("Expenses: Rs.", format(calculate_total(roll_no), ".2f"))
 
     if roll_no in bills:
-        print("Final Bill: Rs.", format(bills[roll_no]["final_amount"], ".2f"))
+        print("Bill total: Rs.", format(bills[roll_no]["final_amount"], ".2f"))
     else:
-        print("Bill: Not Generated")
+        print("Bill: Not made yet")
 
-    print("====================================")
-
+    print("------------------------")
 
 def attendance_summary():
-
     eligible = 0
     warning = 0
     shortage = 0
 
     for roll_no in attendance:
-
         percentage = calculate_attendance(roll_no)
 
         if percentage >= 75:
             eligible = eligible + 1
-
         elif percentage >= 65:
             warning = warning + 1
-
         else:
             shortage = shortage + 1
 
-    print("\n======= ATTENDANCE SUMMARY =======")
-    print("Eligible Students:", eligible)
-    print("Warning Students:", warning)
-    print("Shortage Students:", shortage)
-    print("Total Students:", eligible + warning + shortage)
-    print("=================================")
-
+    print("\n*** Attendance Breakdown ***")
+    print("Eligible:", eligible)
+    print("Warning:", warning)
+    print("Low:", shortage)
+    print("Counted:", eligible + warning + shortage)
+    print("****************************")

@@ -1,39 +1,39 @@
-def ival(message, minimum=None, maximum=None):
+def integer_validator(message, minimum=None, maximum=None):
     while True:
         try:
             number = int(input(message))
 
             if minimum is not None and number < minimum:
-                print("Number is too small. Try again.")
+                print("Too low, try again.")
             elif maximum is not None and number > maximum:
-                print("Number is too large. Try again.")
+                print("Too high, try again.")
             else:
                 return number
 
         except ValueError:
-            print("Please enter a valid whole number.")
+            print("Need a whole number here.")
 
 
-def fval(message):
+def float_validator(message):
     while True:
         try:
             number = float(input(message))
 
             if number < 0:
-                print("Please enter a positive amount.")
+                print("Amount can't be negative.")
             else:
                 return number
 
         except ValueError:
-            print("Please enter a valid number.")
+            print("Enter a valid number.")
 
 
-def sval(message):
+def string_validator(message):
     while True:
         value = input(message).strip()
 
         if value == "":
-            print("This field cannot be empty.")
+            print("Can't leave this blank.")
         else:
             return value
 
@@ -42,11 +42,11 @@ def read_marks():
     while True:
         try:
             marks = list(map(float, input(
-                "Enter subject marks separated by spaces: "
+                "Enter marks separated by spaces: "
             ).split()))
 
             if len(marks) == 0:
-                print("Please enter marks.")
+                print("Nothing entered—type at least one mark.")
             else:
                 valid = True
 
@@ -57,7 +57,7 @@ def read_marks():
                 if valid:
                     return marks
                 else:
-                    print("Marks should be between 0 and 100.")
+                    print("Each mark must be from 0 to 100.")
 
         except ValueError:
-            print("Please enter numbers only.")
+            print("Numbers only, please.")
